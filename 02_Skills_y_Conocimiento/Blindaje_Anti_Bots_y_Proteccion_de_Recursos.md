@@ -3,7 +3,7 @@
 - **Categoría:** Ciberseguridad, Arquitectura Defensiva y Protección de API
 - **Tags:** #seguridad #ciberseguridad #antibots #honeypot #ratelimiting #waf #owasp #rendimiento
 - **Autor / Arquitecto:** Brayan Stid Cortés Lombana (`bscl`)
-- **Relacionado:** [[00_Centro_de_Mando]], [[Perfil y Reglas de Trabajo (Brayan - bscl)]], [[Accesorios Lilis]], [[Seguridad_de_Datos_Habeas_Data_y_Privacidad_Legal]], [[DevOps y CI-CD (GitHub Actions, Azure, Jenkins y Despliegues)]]
+- **Relacionado:** [[00_Centro_de_Mando]], [[Perfil y Reglas de Trabajo (Brayan - bscl)]], [[Accesorios Lilis]], [[Seguridad_de_Datos_Habeas_Data_y_Privacidad_Legal]], [[Playbook_Hardening_Web_VPS_y_Respaldos_Reales]], [[DevOps y CI-CD (GitHub Actions, Azure, Jenkins y Despliegues)]]
 
 ---
 
@@ -149,6 +149,27 @@ Los bots crean cuentas automatizadas usando servicios de bandejas de entrada tem
 
 ---
 
+### 6. 🧱 Blindaje Real de UI, Cortacircuitos y Prefijos Estrictos (Anti DOM-Bypass en DevTools)
+
+> [!CAUTION] **Vulnerabilidad Crítica Evitada (*Client-Side Overlay Bypass*)**
+> Colocar una ventana modal o cortina (`fixed inset-0 z-50`) **encima** de la aplicación ya montada permite que cualquier atacante abra el Inspector del navegador (*DevTools*), elimine el nodo del overlay del DOM y siga navegando e interactuando con vistas, cachés locales (`localStorage`) y acciones de negocio subyacentes.
+
+#### Reglas Obligatorias de Defensa Frontend + Backend:
+1. **Desmontaje Estructural en React / SPA (*Hard Route Gating*):**
+   * Cuando un cortacircuitos de mantenimiento o bloqueo de acceso esté activo, el layout raíz (`App.tsx` + hook dedicado como `useMaintenanceGate.ts`) **NO debe renderizar** `<Header />`, `<Routes />`, `<Footer />`, `<CartDrawer />` ni datos en caché detrás del bloqueo.
+   * Si el visitante elimina el nodo principal desde DevTools, debajo únicamente existe el contenedor raíz vacío (`#root`).
+   * Las rutas mínimas de rescate (ej. `/admin/login` y `/recuperar-clave`) se renderizan de forma aislada **sin montar barra de navegación, catálogo ni carrito** alrededor.
+2. **Cero Confianza en `localStorage` para Excepciones de Rol:**
+   * Nunca eximir bloqueos de seguridad ni otorgar accesos privilegiados (`SUPER_ADMIN` / `Developer`) confiando únicamente en claves manipulables de `localStorage` o payloads sin verificar.
+   * El gate frontend debe confirmar la identidad real del Desarrollador contra un endpoint autenticado del servidor (`/api/Auth/me`) antes de levantar el bloqueo, mientras el estado inicial permanezca en verificación (`isPendingGate`).
+3. **Listas Blancas Explícitas en Middlewares (`ExemptPrefixes`):**
+   * **Prohibido** eximir prefijos padres genéricos como `"/api/Auth"` dentro de middlewares de mantenimiento o cortacircuitos, porque exponen accidentalmente sub-rutas como `/api/Auth/users`.
+   * Eximir exclusivamente rutas puntuales imprescindibles (`/api/Auth/login`, `/api/Auth/me`, `/api/Auth/request-pin`, `/api/Auth/reset-password`, `/api/Maintenance/status`, `/api/Maintenance/toggle`) para que toda operación del negocio (`/api/Orders`, `/api/Auth/users`, CRM, catálogo) responda `HTTP 503` cuando el bloqueo esté activo.
+4. **Higiene Telemetrica en Estado `503`:**
+   * Diferenciar respuestas esperadas de mantenimiento (`MaintenanceModeError` en `503 { maintenance: true }`) frente a caídas reales para no apilar alertas de error sobre la pantalla informativa ni saturar logs críticos.
+
+---
+
 ## 🧪 Estrategia de Pruebas Automatizadas
 
 Cada proyecto debe contar con pruebas unitarias y de integración dedicadas para garantizar la efectividad de las defensas anti-bot:
@@ -167,10 +188,13 @@ Cada proyecto debe contar con pruebas unitarias y de integración dedicadas para
     -> EXITOSO: Escáner Nikto bloqueado con HTTP 403.
   [Paso 5] Verificando solicitud legítima de cliente humano...
     -> EXITOSO: Los clientes humanos con solicitudes limpias procesan normalmente.
+  [Paso 6] Simulando mantenimiento activo + eliminación DOM en DevTools + GET /api/Auth/users como no-Developer...
+    -> EXITOSO: header/footer/rutas ausentes del DOM (0 elementos debajo) y /api/Auth/users + /api/Orders bloqueados con HTTP 503.
 ```
 
 ---
 
 ## 📌 Casos de Éxito en Proyectos
+* **[[Yanbal Prestige]]:** Blindaje estructural de cortacircuitos de mantenimiento (`useMaintenanceGate.ts` + desmontaje total de rutas en `App.tsx` + verificación `/api/Auth/me`), restricción explícita de `/api/Auth/*` en `MaintenanceModeMiddleware.cs` (`HTTP 503` a `/api/Auth/users` y `/api/Orders`), `RequestWafMiddleware` anti-sondas/SQLi/XSS, bloqueo de pagos anónimos, respaldos `.zip` privados y hardening SSH/UFW/Fail2Ban en VPS (ver [[Playbook_Hardening_Web_VPS_y_Respaldos_Reales]]).
 * **[[Accesorios Lilis]]:** Implementado y desplegado a producción en Vercel y backend .NET 10 con Honeypot en checkout, `OrdersLimit` (10 pedidos / 10 min) y `BotDetectionMiddleware`.
 * **[[Restaurante Bigpollo]]:** Modelo obligatorio para reservas de mesa y pedidos online para prevenir ocupación de mesas fantasma.

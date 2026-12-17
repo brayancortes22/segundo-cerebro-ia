@@ -1,4 +1,4 @@
-﻿# ðŸ§­ Centro de Mando â€” Segundo Cerebro
+# ðŸ§­ Centro de Mando â€” Segundo Cerebro
 
 Bienvenido, **Brayan Stid CortÃ©s Lombana** (`bscl`). Esta es tu base de conocimiento y gestiÃ³n de proyectos colaborativa con **Antigravity**.
 
@@ -12,15 +12,16 @@ Bienvenido, **Brayan Stid CortÃ©s Lombana** (`bscl`). Esta es tu base de conoc
 | Proyecto | Estado | DescripciÃ³n Principal | Enlace |
 | :--- | :---: | :--- | :---: |
 | **YouTube Autopilot** | ðŸŸ¢ En ProducciÃ³n Â· Pipeline IA | Canal automatizado "Arquitectura IA": HyperFrames 3D, 90 guiones, sprites de Brayan, subida diaria a YouTube y TikTok | [[YouTube Autopilot]] Â· [Repo](https://github.com/brayancortes22/youtube-autopilot) |
-| **Yanbal Prestige** | ðŸŸ¢ En ProducciÃ³n Â· v1.5.0 | Plataforma Web & CRM de red: .NET 10 + React 19, catÃ¡logo SKU Refero AAA, ExcelJS con listas desplegables, CMS modular y suite de testing k6/Playwright/WebCheck | [[Yanbal Prestige]] Â· [[QA_Visual_Nativo_Excel_Data_Validation_y_Tablas_Refero\|Patrones QA & Excel]] Â· [[Ecosistema_de_Testing_k6_WebCheck_Playwright_y_Unlighthouse\|Testing Forense]] |
+| **Yanbal Prestige** | ðŸŸ¢ En ProducciÃ³n Â· v1.5.0 | Plataforma Web & CRM de red: .NET 10 + React 19, catÃ¡logo SKU Refero AAA, ExcelJS con listas desplegables, CMS modular y suite de testing k6/Playwright/WebCheck | [[Yanbal Prestige]] Â· [[Playbook_Hardening_Web_VPS_y_Respaldos_Reales\|Hardening & Respaldos]] Â· [[QA_Visual_Nativo_Excel_Data_Validation_y_Tablas_Refero\|Patrones QA & Excel]] Â· [[Ecosistema_de_Testing_k6_WebCheck_Playwright_y_Unlighthouse\|Testing Forense]] |
 | **CarBeat** | ðŸŸ¢ En ProducciÃ³n Â· v2.2.0 | Jukebox colaborativo para carro: Sonar Ya Dual, fallback 2D/3D WebGL para radios antiguas, React + Three.js | [[Carbeat]] Â· [En Vivo](https://carbeat-pi.vercel.app) |
-| **bscl music (Sonora)** | ðŸŸ¢ En ProducciÃ³n Â· Web v1.14.0 Â· APK v1.8.0 | Reproductor web/PWA/APK: radio colombiana en vivo, Ã¡lbumes de YouTube, descargas offline con auto-sync, DJ IA, ecualizador y letras | [[bscl music (Sonora)]] Â· [En Vivo](https://bscl-music.vercel.app) |
+| **bscl music (Sonora)** | ðŸŸ¢ En ProducciÃ³n Â· Web v1.19.0 Â· APK v1.19.0 (20) | Reproductor web/PWA/APK: radio colombiana en vivo, Ã¡lbumes de YouTube, descargas offline con auto-sync, DJ IA, ecualizador y letras | [[bscl music (Sonora)]] Â· [En Vivo](https://bscl-music.vercel.app) |
 | **Glac Tinto Virtual Studio** | ðŸŸ¢ Estable Â· Clean-Room | Campus virtual 2D contiguo ($4676 \times 2738$ px), 12 mÃ³dulos ES6, estÃ©tica Soul Knight & Stardew Valley | [[Glac Tinto Virtual Studio]] |
 | **Aurora Cero (Videojuego)** | ðŸŸ¢ ProducciÃ³n ArtÃ­stica | FPS tÃ¡ctico 4 jugadores en UE 5.8. Elena (Tactical Medic) y texturizado PBR real medido | [[Aurora Cero (Videojuego)]] |
 | **Aurora Cero: Suite CabaÃ±as** | ðŸŸ¢ Interiores AAA | 10 cabaÃ±as tÃ¡cticas en Blender 5.2.2: interiores transitables, entarimados PBR, hogar con fuego, maquinaria de molino, kits modulares y Cycles OptiX | [[Aurora Cero (Videojuego)]] |
 | **Aurora Engine (Glac Tinto Games)** | ðŸŸ¢ M0 Cerrado Â· M1 en QA | Motor fork Godot 4.7.2, mÃ³dulos C++, IA nativa y pipeline 3D por Diego Arias & Brayan CortÃ©s | [[Aurora Engine]] Â· [[Post Mortem Nova Engine a Aurora\|Post-Mortem NOVA]] |
 | **Banking Transaction Core API** | ðŸŸ¢ Estable Â· Clean Arch | Microservicio Ledger bancario en Java 21 LTS, Spring Boot 3.4.2, bloqueos pesimistas anti-race conditions | [[Banking Transaction Core API]] |
 | **BSCL Sec Sentinel** | ðŸŸ¢ Activo Â· CLI SAST | Motor SAST modular de 6 motores: secretos, inyecciones, anti-bot, cripto, privacidad Habeas Data y supply chain | [[BSCL Sec Sentinel]] |
+| **Swarm QA Browser** | ðŸŸ¢ Activo Â· v0.1.0 Multi-Agente QA | ExtensiÃ³n Chrome MV3 + Overlay HUD aislado + Bus WS/HTTP + Servidor MCP (18 tools) + Adaptador CDP para auditorÃ­a visual multi-agente | [[Swarm QA Browser]] |
 | **Smart AI Router** | ðŸŸ¢ Activo Â· v2.0.0 | Gateway OpenAI-compatible en puerto 3000 con cascada multi-modelo gratuita (Gemini 2026, Groq, Cerebras) | [[Smart AI Router]] |
 | **EduMind AI** | ðŸŸ¢ Activo Â· Frontend SPA | Asistente de estudio 360Â°, OCR en cliente (Tesseract.js), flashcards 3D, exÃ¡menes ciegos y tutor de voz | [[EduMind AI]] |
 | **Figma AI Copilot** | ðŸŸ¢ Activo Â· Plugin Figma | Asistente de diseÃ±o en Figma con Auto-Smart Cascade y fallback a nube gratuita sin API Key | [[Figma AI Copilot]] |
@@ -76,6 +77,7 @@ Bienvenido, **Brayan Stid CortÃ©s Lombana** (`bscl`). Esta es tu base de conoc
   * ðŸŽ¨ [[Diseno Web UI UX Profesional]]: EstÃ¡ndar de diseÃ±o Ã©lite, factor WOW, glassmorphism, micro-animaciones y ergonomÃ­a en POS/KDS.
   * ðŸ›¡ï¸ [[Seguridad de Datos, Habeas Data y Privacidad Legal]]: Marco normativo Ley 1581 (Habeas Data Colombia / SIC), GDPR, cifrado y blindaje legal anti-demandas.
   * ðŸª¤ [[Blindaje Anti-Bots y Proteccion de Recursos]]: Defensa multicapa, trampas Honeypot, Rate Limiting contextual (anti-agotamiento de stock) y WAF perimetral.
+  * ðŸ”’ [[Playbook_Hardening_Web_VPS_y_Respaldos_Reales|Playbook Hardening Web, VPS y Respaldos Reales]]: WAF .NET anti-SQLi/XSS, guardia JWT/localStorage, integridad de pedidos, PIN cifrado AES-256-GCM, backups .zip y hardening VPS.
   * ðŸ§Š [[Pipeline_Piel_PBR_SSS_Blender_Cycles|Pipeline Fotorrealista de Piel (PBR, Poros y SSS)]]: FÃ³rmulas de dispersiÃ³n biolÃ³gica (Random Walk Skin), micro-poros reales y eliminaciÃ³n del efecto plastilina.
   * ðŸ”ï¸ [[Pipeline_Entornos_PBR_SSS_Arquitectura_3D_Blender|Pipeline Fotorrealista de Entornos, Nieve SSS y Arquitectura 3D]]: Shaders procedurales en AgX, nieve SSS, relieves Voronoi y reglas arquitectÃ³nicas anti-glitch en Blender.
   * ðŸ¤– [[Blender_Production_MCP_y_Agentes_Autonomos|Blender Production MCP & Agentes AutÃ³nomos]]: Control remoto por socket 9876, ejecuciÃ³n de cÃ³digo, captura visual en tiempo real y skills RAG de YouTube.
